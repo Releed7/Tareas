@@ -6,6 +6,8 @@ public class Configuracion {
     private String archivo;
     private String separador;
     private String directorioSalida;
+    private boolean mostrarDetalles;
+    private int maxRegistros;
 
     public Configuracion(String[] args) {
         Properties propiedades = cargarPropiedades();
@@ -13,6 +15,8 @@ public class Configuracion {
         archivo = propiedades.getProperty("archivo", "datos/datos.csv");
         separador = propiedades.getProperty("separador", ",");
         directorioSalida = propiedades.getProperty("directorioSalida", "salida");
+        mostrarDetalles = Boolean.parseBoolean(propiedades.getProperty("mostrarDetalles", "false"));
+        maxRegistros = Integer.parseInt(propiedades.getProperty("maxRegistros", "100"));
 
         directorioSalida = System.getenv().getOrDefault("ANALIZADOR_OUTPUT", directorioSalida);
         separador = System.getenv().getOrDefault("CSV_SEPARATOR", separador);
@@ -45,5 +49,13 @@ public class Configuracion {
 
     public String getDirectorioSalida() {
         return directorioSalida;
+    }
+
+    public boolean isMostrarDetalles() {
+        return mostrarDetalles;
+    }
+
+    public int getMaxRegistros() {
+        return maxRegistros;
     }
 }
